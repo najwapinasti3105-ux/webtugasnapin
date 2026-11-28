@@ -1,5 +1,7 @@
 {
-  "dependencies": {
-    "@supabase/supabase-js": "^2.119.2"
+  "name": "web-tugas-perkuliahan",
+  "private": true,
+  "scripts": {
+    "vercel-build": "cd client && npm install && npm run build && cd ../server && npm install"
   }
 }

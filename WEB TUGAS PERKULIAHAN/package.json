@@ -1,7 +1,0 @@
-{
-  "name": "web-tugas-perkuliahan",
-  "private": true,
-  "scripts": {
-    "vercel-build": "cd client && npm install && npm run build && cd ../server && npm install"
-  }
-}
