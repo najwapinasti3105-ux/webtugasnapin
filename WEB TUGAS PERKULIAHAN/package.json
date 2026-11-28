@@ -1,21 +1,7 @@
 {
-  "name": "portal-tugas-perkuliahan",
-  "version": "1.0.0",
-  "description": "Website Penyimpanan Tugas & Materi Kuliah (Mandiri & Kelompok)",
+  "name": "web-tugas-perkuliahan",
+  "private": true,
   "scripts": {
-    "server": "npm --prefix server start",
-    "client": "cd client && npm run dev",
-    "build": "cd client && npm run build",
-    "start": "npm --prefix server start"
-  },
-  "keywords": [
-    "tugas",
-    "kuliah",
-    "materi",
-    "mandiri",
-    "kelompok",
-    "mahasiswa"
-  ],
-  "author": "",
-  "license": "ISC"
+    "vercel-build": "cd client && npm install && npm run build && cd ../server && npm install"
+  }
 }
