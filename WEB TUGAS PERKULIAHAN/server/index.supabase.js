@@ -85,4 +85,6 @@ app.get('/api/dashboard',wrap(async(req,res)=>{const [courses,tasks,materials]=a
 app.get('/api/backup/export',wrap(async(req,res)=>{const [courses,tasks,materials]=await Promise.all([all('courses',req.user.id),all('tasks',req.user.id),all('materials',req.user.id)]);res.setHeader('Content-Disposition','attachment; filename="backup-tugas-kuliah.json"');res.json({courses,tasks,materials,exportedAt:now()});}));
 app.post('/api/backup/import',wrap(async(req,res)=>{const d=req.body;if(!d||!Array.isArray(d.courses)||!Array.isArray(d.tasks))return res.status(400).json({error:'Format file JSON backup tidak valid'});for(const table of ['courses','tasks','materials']){const rows=Array.isArray(d[table])?d[table]:[];for(const row of rows){if(!row.id)row.id=id(table==='courses'?'c':table==='tasks'?'t':'mat');await put(table,req.user.id,row);}}res.json({message:'Data berhasil dipulihkan. Data lama yang tidak ada di backup tidak otomatis dihapus.'});}));
 const dist=path.join(__dirname,'../client/dist');if(require('fs').existsSync(dist)){app.use(express.static(dist));app.get('*',(req,res)=>res.sendFile(path.join(dist,'index.html')));}
-app.listen(PORT,()=>console.log(`Server Tugas Kuliah + Supabase berjalan pada port ${PORT}`));
+if (!process.env.VERCEL) app.listen(PORT,()=>console.log(`Server Tugas Kuliah + Supabase berjalan pada port ${PORT}`));
+
+module.exports = app;
